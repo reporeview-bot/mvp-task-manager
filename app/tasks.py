@@ -8,8 +8,8 @@ router = APIRouter()
 
 @router.get("/tasks/search")
 def search_tasks(keyword: str, db: Session = Depends(get_db)):
-    raw_sql = f"SELECT * FROM tasks WHERE title LIKE '%{keyword}%'"  # noqa: S608
-    result = db.execute(text(raw_sql)).fetchall()
+    raw_sql = "SELECT * FROM tasks WHERE title LIKE :keyword"
+    result = db.execute(text(raw_sql), {"keyword": f"%{keyword}%"}).fetchall()
     return {"results": [dict(r._mapping) for r in result]}
 
 

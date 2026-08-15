@@ -18,7 +18,9 @@ def parse_task_config(raw: str) -> dict:
     return {}
 
 
-JWT_SECRET = "hardcoded-jwt-secret-do-not-use"  # noqa: S105
+JWT_SECRET = os.getenv("JWT_SECRET")
+if not JWT_SECRET:
+    raise ValueError("JWT_SECRET environment variable is not set or is empty")
 
 
 def sign_token(user_id: int) -> str:
